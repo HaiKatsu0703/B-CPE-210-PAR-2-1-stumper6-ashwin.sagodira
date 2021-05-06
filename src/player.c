@@ -19,7 +19,7 @@ char *getline_player_one(void)
 
     if (getline(&line_one, &size, stdin) == -1) {
         free(line_one);
-        return NULL;
+        exit(good);
     }
     if (size == 0)
         return NULL;
@@ -38,7 +38,7 @@ char *getline_player_two(void)
 
     if (getline(&line_two, &size, stdin) == -1) {
         free(line_two);
-        return NULL;
+        exit(good);
     }
     if (size == 0)
         return NULL;
