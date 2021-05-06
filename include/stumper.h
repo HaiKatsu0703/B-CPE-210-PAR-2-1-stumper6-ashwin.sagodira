@@ -25,7 +25,8 @@ char *getline_player_one(game_t *game);
 char *getline_player_two(game_t *game);
 void init_game(char **av, game_t *game);
 char **create_map(game_t *game);
-void print_map(char **map, game_t *game);
+void print_map(char **map);
 void game_loop(char **map, game_t *game);
+int check_if_finish(char **map, game_t *game);
 
 #endif

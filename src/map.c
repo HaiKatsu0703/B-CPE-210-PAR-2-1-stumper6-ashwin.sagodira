@@ -36,7 +36,7 @@ char **create_map(game_t *game)
     return map;
 }
 
-void print_map(char **map, game_t *game)
+void print_map(char **map)
 {
     for (int i = 0; map[i] != NULL; ++i) {
         printf("%s\n", map[i]);

@@ -8,11 +8,19 @@
 #include "stumper.h"
 #include "struct.h"
 #include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 
 int error_handling(int ac, char **av)
 {
     if (ac > max_args)
         return fail;
+    for (int i = 0; av[i] != NULL; ++i) {
+        if ((strcmp(av[i], "-w") == 0) && (atoi(av[i + 1]) > 80))
+            return fail;
+        if ((strcmp(av[i], "-h") == 0) && (atoi(av[i + 1]) > 16))
+            return fail;
+    }
     return good;
 }
 
