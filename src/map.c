@@ -9,22 +9,22 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-char **create_map(int width, int height, game_t *game)
+char **create_map(game_t *game)
 {
     int count = 0;
     int pos = 0;
-    char **map = malloc(sizeof(char *) * (width + 2) * (height + 2));
-    char *line = malloc(sizeof(char) * width + 2);
+    char **map = malloc(sizeof(char *) * (game->width + 3) * (game->height + 3));
+    char *line = malloc(sizeof(char) * game->width + 3);
 
-    for(int i = 0; i < width + 1; ++i)
+    for(int i = 0; i <= game->width + 2; ++i)
 	    line[i] = '+';
-    line[width + 1] = '\0';
+    line[game->width + 2] = '\0';
     map[count] = line;
     count++;
-    for (int i = 0; i != height + 1; ++i) {
-	char *line_two = malloc(sizeof(char) * width + 2);
+    for (int i = 0; i < game->height; ++i) {
+	char *line_two = malloc(sizeof(char) * game->width + 3);
 	line_two[0] = '|';
-	for (pos = 1; pos < width; ++pos)
+	for (pos = 1; pos <= game->width; ++pos)
 	    line_two[pos] = '.';
 	line_two[pos] = '|';
 	line_two[pos + 1] = '\0';
@@ -36,9 +36,9 @@ char **create_map(int width, int height, game_t *game)
     return map;
 }
 
-void print_map(char **map)
+void print_map(char **map, game_t *game)
 {
     for (int i = 0; map[i] != NULL; ++i) {
-	    printf("%s\n", map[i]);
+        printf("%s\n", map[i]);
     }
 }

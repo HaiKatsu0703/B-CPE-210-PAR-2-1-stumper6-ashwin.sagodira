@@ -11,13 +11,13 @@
 #include <stdlib.h>
 #include <string.h>
 
-char *getline_player_one(p_one_t *p_one)
+char *getline_player_one(game_t *game)
 {
     char *line_one = NULL;
     size_t size = 0;
     int len = 0;
 
-    printf("Player %c, where do you want to play: ", p_one->c);
+    printf("Player %c, where do you want to play: ", game->char_one);
     if (getline(&line_one, &size, stdin) == -1) {
         free(line_one);
         exit(good);
@@ -31,13 +31,13 @@ char *getline_player_one(p_one_t *p_one)
     return line_one;
 }
 
-char *getline_player_two(p_two_t *p_two)
+char *getline_player_two(game_t *game)
 {
     char *line_two = NULL;
     size_t size = 0;
     int len = 0;
 
-    printf("Player %c, where do you want to play: ", p_two->c);
+    printf("Player %c, where do you want to play: ", game->char_two);
     if (getline(&line_two, &size, stdin) == -1) {
         free(line_two);
         exit(good);

@@ -13,15 +13,11 @@
 typedef struct game_s {
     char **array;
     char **map;
-    char c;
+    char key;
+    int width;
+    int height;
+    char char_one;
+    char char_two;
 }game_t;
-
-typedef struct p_one_s {
-    char c;
-}p_one_t;
-
-typedef struct p_two_s {
-    char c;
-}p_two_t;
 
 #endif

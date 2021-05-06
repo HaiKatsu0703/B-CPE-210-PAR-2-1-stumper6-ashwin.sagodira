@@ -21,11 +21,11 @@ static const int max_args = 11;
 
 /* Stumper prototypes */
 
-char *getline_player_one(p_one_t *p_one);
-char *getline_player_two(p_two_t *p_two);
-void game_loop(p_one_t *player_one, p_two_t *player_two);
-int init_game(char **av, p_one_t *p_one, p_two_t *p_two, game_t *game);
-char **create_map(int width, int height, game_t *game);
-void print_map(char **map);
+char *getline_player_one(game_t *game);
+char *getline_player_two(game_t *game);
+void init_game(char **av, game_t *game);
+char **create_map(game_t *game);
+void print_map(char **map, game_t *game);
+void game_loop(char **map, game_t *game);
 
 #endif

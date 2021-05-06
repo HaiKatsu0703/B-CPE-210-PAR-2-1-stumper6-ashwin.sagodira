@@ -7,29 +7,61 @@
 
 #include "stumper.h"
 #include <stddef.h>
+#include <stdlib.h>
+#include <string.h>
 
-int init_game(char **av, p_one_t *p_one, p_two_t *p_two, game_t *game)
+void init_game(char **av, game_t *game)
 {
-    p_one->c = 'X';
-    p_two->c = 'O';
-    game->c = '#';
+    game->char_one = 'X';
+    game->char_two = 'O';
+    game->key = '#';
+    game->width = 7;
+    game->height = 6;
 
     for (int i = 0; av[i] != NULL; ++i) {
         if (strcmp(av[i], "-p1") == 0)
-            p_one->c = av[i + 1][0];
+            game->char_one = av[i + 1][0];
         if (strcmp(av[i], "-p2") == 0)
-            p_two->c = av[i + 1][0];
+            game->char_two = av[i + 1][0];
         if (strcmp(av[i], "-a") == 0)
-            game->c = av[i + 1][0];
-        if (strcmp(av[i], "-w") == 0);
-        if (strcmp(av[i], "-h") == 0);
+            game->key = av[i + 1][0];
+        if (strcmp(av[i], "-w") == 0)
+            game->width = atoi(av[i + 1]);
+        if (strcmp(av[i], "-h") == 0)
+            game->height = atoi(av[i + 1]);
     }
 }
 
-void game_loop(p_one_t *player_one, p_two_t *player_two)
+char **player_action(char **map, int move, int player, game_t *game)
 {
+    if (player == 1)
+	for (int i = game->height; i > 0; --i) {
+	    if (map[i][move] == '.') {
+		map[i][move] = game->char_one;
+		break;
+	    }
+	}
+    if (player == 2)
+	for (int i = game->height; i > 0; --i) {
+	    if (map[i][move] == '.') {
+		map[i][move] = game->char_two;
+		break;
+	    }
+	}
+    return map;
+}
+
+void game_loop(char **map, game_t *game)
+{
+    char *get_one = NULL;
+    char *get_two = NULL;
+
     while (1) {
-        getline_player_one(player_one);
-        getline_player_two(player_two);
+        print_map(map, game);
+        get_one = getline_player_one(game);
+        player_action(map, atoi(get_one), 1, game);
+        print_map(map, game);
+        get_two = getline_player_two(game);
+        player_action(map, atoi(get_two), 2, game);
     }
 }
