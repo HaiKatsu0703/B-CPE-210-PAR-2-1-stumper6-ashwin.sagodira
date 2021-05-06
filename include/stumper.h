@@ -28,5 +28,6 @@ char **create_map(game_t *game);
 void print_map(char **map);
 void game_loop(char **map, game_t *game);
 int check_if_finish(char **map, game_t *game);
+void my_free(char **map, game_t *game);
 
 #endif

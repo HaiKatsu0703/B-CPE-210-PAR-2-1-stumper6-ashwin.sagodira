@@ -52,24 +52,12 @@ static char **player_action(char **map, int move, int player, game_t *game)
     return map;
 }
 
-void is_good_value(char **map, game_t *game, char *p_one, char *p_two)
-{
-    int player_one = atoi(p_one);
-    int player_two = atoi(p_two);
-
-    if (player_one == 5)
-        game->is_turn_ok++;
-    if (player_two == 3)
-        game->is_turn_ok--;
-}
-
 void game_loop(char **map, game_t *game)
 {
     char *get_one = NULL;
     char *get_two = NULL;
 
     while (1) {
-        print_map(map);
         get_one = getline_player_one(game);
         player_action(map, atoi(get_one), 1, game);
         check_if_finish(map, game);
@@ -77,6 +65,7 @@ void game_loop(char **map, game_t *game)
         get_two = getline_player_two(game);
         player_action(map, atoi(get_two), 2, game);
         check_if_finish(map, game);
+        print_map(map);
     }
 }
 

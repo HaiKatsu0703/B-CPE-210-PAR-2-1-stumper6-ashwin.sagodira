@@ -29,7 +29,7 @@ TEST_NAME	=	unitest
 all:	$(NAME)
 
 $(NAME):	$(OBJ)
-		gcc -o $(NAME) $(CFLAGS) $(SRC)
+		gcc -g3 -o $(NAME) $(CFLAGS) $(SRC)
 
 .PHONY: clean fclean re
 
