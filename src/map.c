@@ -16,7 +16,7 @@ char **create_map(game_t *game)
     char **map = malloc(sizeof(char *) * (game->width + 3) * (game->height + 3));
     char *line = malloc(sizeof(char) * game->width + 3);
 
-    for(int i = 0; i <= game->width + 2; ++i)
+    for (int i = 0; i <= game->width + 2; ++i)
 	    line[i] = '+';
     line[game->width + 2] = '\0';
     map[count] = line;

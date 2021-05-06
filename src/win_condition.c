@@ -8,20 +8,63 @@
 #include "stumper.h"
 #include <stdlib.h>
 
+static void player_two_win(char **map, int x, int y, game_t *game)
+{
+    if (game->victory == 3) {
+        for (int i = 0; i < 4; ++i, ++y)
+            map[y][x] = '#';
+        print_map(map);
+        printf("Congrats, player %c won!\n", game->char_two);
+    }
+    if (game->victory == 4) {
+        for (int i = 0; i < 4; ++i, ++x)
+            map[y + 1][x] = '#';
+        print_map(map);
+        printf("Congrats, player %c won!\n", game->char_two);
+    }
+    exit(0);
+}
+
+static void player_win(char **map, int x, int y, game_t *game)
+{
+    if (game->victory == 1) {
+        for (int i = 0; i < 4; ++i, ++y)
+            map[y][x] = '#';
+        print_map(map);
+        printf("Congrats, player %c won!\n", game->char_one);
+    }
+    if (game->victory == 2) {
+        for (int i = 0; i < 4; ++i, ++x)
+            map[y + 1][x] = '#';
+        print_map(map);
+        printf("Congrats, player %c won!\n", game->char_one);
+    }
+    player_two_win(map, x, y, game);
+    exit(0);
+}
+
 void check_lines(char **map, int x, int y, game_t *game)
 {
     if (map[y + 1][x] == game->char_one && map[y + 2][x] == game->char_one
-        && map[y+3][x] == game->char_one)
-	exit(0);
+        && map[y+3][x] == game->char_one) {
+        game->victory = 1;
+	player_win(map, x, y, game);
+    }
     if (map[y + 1][x + 1] == game->char_one && map[y + 1][x + 2] == 
-        game->char_one && map[y + 1][x + 3] == game->char_one)
-	exit(0);
+        game->char_one && map[y + 1][x + 3] == game->char_one) {
+        game->victory = 2;
+        player_win(map, x, y, game);
+    }
     if (map[y + 1][x] == game->char_two && map[y + 2][x] == game->char_two
-        && map[y+3][x] == game->char_two)
-	exit(0);
+        && map[y + 3][x] == game->char_two) {
+	player_win(map, x, y, game);
+        game->victory = 3;
+    }
     if (map[y + 1][x + 1] == game->char_two && map[y + 1][x + 2] == 
-        game->char_two && map[y + 1][x + 3] == game->char_two)
-	exit(0);
+        game->char_two && map[y + 1][x + 3] == game->char_two) {
+        game->victory = 4;
+	player_win(map, x, y, game);
+    }
 }
 
 int check_if_finish(char **map, game_t *game)

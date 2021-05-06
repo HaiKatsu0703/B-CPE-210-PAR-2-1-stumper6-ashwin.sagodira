@@ -16,6 +16,7 @@ typedef struct game_s {
     int is_turn_ok;
     int width;
     int height;
+    int victory;
     char key;
     char char_one;
     char char_two;
