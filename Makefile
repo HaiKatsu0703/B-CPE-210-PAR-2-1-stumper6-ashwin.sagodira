@@ -6,7 +6,9 @@
 ##
 
 SRC     =	src/my_lib.c	\
+		src/map.c	\
 		src/player.c	\
+		src/game.c	\
 		src/main.c
 
 SRC_TEST	=	unit_tests/test_lib.c \

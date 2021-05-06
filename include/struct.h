@@ -12,6 +12,16 @@
 
 typedef struct game_s {
     char **array;
+    char **map;
+    char c;
 }game_t;
+
+typedef struct p_one_s {
+    char c;
+}p_one_t;
+
+typedef struct p_two_s {
+    char c;
+}p_two_t;
 
 #endif
