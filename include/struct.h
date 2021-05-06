@@ -10,8 +10,8 @@
 
 /* Struct */
 
-typedef struct obj_s {
+typedef struct game_s {
     char **array;
-}obj_t;
+}game_t;
 
 #endif

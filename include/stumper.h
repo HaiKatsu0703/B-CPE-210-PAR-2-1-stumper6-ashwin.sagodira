@@ -18,7 +18,9 @@ static const int error = 84;
 static const int mal = 1;
 
 
-/* Utils prototypes */
+/* Stumper prototypes */
 
+char *getline_player_one(void);
+char *getline_player_two(void);
 
 #endif
